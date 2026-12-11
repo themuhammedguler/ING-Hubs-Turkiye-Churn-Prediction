@@ -17,7 +17,7 @@
 
 | Leaderboard Score | Final Rank | 5-Fold OOF CV | Uplift vs. Baseline | Training Cohort |
 | :---: | :---: | :---: | :---: | :---: |
-| **1.20706** *(Public & Private)* | **#160** *(Winner: 1.26459)* | **1.16133** | **+16.1%** *(1.00 baseline)* | **133,287** customers *(14.16% churn)* |
+| **1.20706**<br/>*(Public & Private)* | **#160**<br/>*(Winner: 1.26459)* | **1.16133** | **+16.1%**<br/>*(1.00 baseline)* | **133,287** customers<br/>*(14.16% churn)* |
 
 - **Zero Look-Ahead Leakage:** Strict `history.date < ref.ref_date` filtering and deterministic chronological sorting (`["cust_id", "date"]`) across 30/90/180/365/730-day behavioral windows.
 - **Diverse GBDT Ensemble:** Combines Optuna-tuned **LightGBM**, **XGBoost**, and **CatBoost** via score-squared weighted averaging and leakage-free out-of-fold Logistic Regression stacking.
