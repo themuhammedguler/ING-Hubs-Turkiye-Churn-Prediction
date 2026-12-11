@@ -193,15 +193,6 @@ View the executed public notebook with all plots directly on Kaggle:
 
 ---
 
-## License & Citation
+## License
 
 Licensed under the **MIT License** — see [LICENSE](LICENSE).
-
-```bibtex
-@misc{guler2025ingchurn,
-  title        = {ING Datathon 2025: Banking Churn Prediction},
-  author       = {Muhammed Güler},
-  year         = {2025},
-  howpublished = {\url{https://github.com/themuhammedguler/ING-Hubs-Turkiye-Churn-Prediction}}
-}
-```
