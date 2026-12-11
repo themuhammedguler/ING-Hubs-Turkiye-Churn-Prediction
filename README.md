@@ -13,7 +13,7 @@ End-to-end 6-month retail banking customer churn prediction solution built for t
 - **Competition:** [ING Hubs Türkiye Datathon 2025](https://www.kaggle.com/competitions/ing-hubs-turkiye-datathon) (10 Oct – 22 Oct 2025)
 - **Objective:** Predict the probability that a retail banking customer will churn within 6 months following their reference date (`ref_date`).
 - **Leaderboard Result:** **1.20706** Public & Private LB (**Rank #160**; 1st place: 1.26459, gap: 0.05753).
-- **Cross-Validation Result:** **1.1602** 5-fold Stratified OOF composite score vs **1.00** competition baseline (+16.0% uplift).
+- **Cross-Validation Result:** **1.1613** 5-fold Stratified OOF composite score vs **1.00** competition baseline (+16.1% uplift).
 
 ---
 
@@ -103,10 +103,10 @@ where $\text{Gini} = 2 \cdot \text{ROC AUC} - 1$ (official baseline ROC AUC = `0
 
 | Metric | 5-Fold CV (OOF) | Public LB | Private LB | Competition Baseline |
 | --- | --- | --- | --- | --- |
-| Normalized Gini | 0.4334 | — | — | 0.38515 |
-| Recall@10% | 0.2186 | — | — | 0.18469 |
-| Lift@10% | 2.1861 | — | — | 1.84715 |
-| **Composite Score** | **1.1602** | **1.20706 (Rank #160)** | **1.20706 (Final #160)** | **1.00000** |
+| Normalized Gini | 0.4333 | — | — | 0.38515 |
+| Recall@10% | 0.2190 | — | — | 0.18469 |
+| Lift@10% | 2.1897 | — | — | 1.84715 |
+| **Composite Score** | **1.1613** | **1.20706 (Rank #160)** | **1.20706 (Final #160)** | **1.00000** |
 
 > **Archived Experiment:** `notebooks/experiments/ing_datathon_solution.ipynb` documents an additional local multi-layer stacking + probability calibration exploration that reached **1.1859** local OOF (using `month_diff >= 0`).
 

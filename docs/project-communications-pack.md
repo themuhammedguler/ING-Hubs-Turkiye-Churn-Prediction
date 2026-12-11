@@ -9,7 +9,7 @@ Synchronized public copy for **Kaggle**, **Hugging Face**, and portfolio summari
 ### TL;DR
 - **Goal:** Predict 6-month retail banking customer churn probability.
 - **Approach:** Strictly leakage-safe (`date < ref_date`) multi-horizon behavioral feature engineering + 5-fold **LightGBM**, **XGBoost**, and **CatBoost**, combined via score-squared weighted averaging and leakage-free out-of-fold Logistic Regression stacking.
-- **Result:** **1.1602** 5-fold CV composite score vs **1.00** baseline; **1.20706** final Public & Private Leaderboard (**Rank #160**, winner: 1.26459).
+- **Result:** **1.1613** 5-fold CV composite score vs **1.00** baseline; **1.20706** final Public & Private Leaderboard (**Rank #160**, winner: 1.26459).
 - **GitHub Repository:** https://github.com/themuhammedguler/ING-Hubs-Turkiye-Churn-Prediction
 - **Competition Link:** https://www.kaggle.com/competitions/ing-hubs-turkiye-datathon
 
@@ -68,7 +68,7 @@ Synchronized public copy for **Kaggle**, **Hugging Face**, and portfolio summari
 
 ### Evaluation Summary
 - **Validation:** 5-fold StratifiedKFold on `133,287` labeled customers.
-- **OOF Metrics:** Normalized Gini `0.4334`, Recall@10% `0.2186`, Lift@10% `2.1861`, Composite `1.1602` (+16.0% over 1.00 baseline).
+- **OOF Metrics:** Normalized Gini `0.4333`, Recall@10% `0.2190`, Lift@10% `2.1897`, Composite `1.1613` (+16.1% over 1.00 baseline).
 - **Competition Leaderboard:** Final Public & Private LB **1.20706** (Rank **#160** vs winner **1.26459**).
 
 ### How to Use
@@ -99,4 +99,4 @@ pd.DataFrame({"cust_id": features["cust_id"], "churn": probs}).to_csv(
 
 ## 3. Short Portfolio Summary
 
-Built an end-to-end 6-month retail banking customer churn prediction pipeline for the **ING Hubs Türkiye Datathon 2025** (`133,287` training customers), achieving **1.20706** on the final Public & Private Leaderboard (**Rank #160**) and **1.1602** 5-fold CV (+16% over the competition baseline). The solution enforces strict temporal leakage guards (`date < ref_date`), engineers multi-horizon EFT/credit-card momentum and recency features, ensembles 5-fold Optuna-tuned LightGBM, XGBoost, and CatBoost via weighted averaging and leakage-free out-of-fold stacking, explains key churn drivers with Gain Importance and SHAP, and ships as both a Kaggle *Internet-Off* notebook and a tested modular Python CLI (`src/train.py`, `src/predict.py`).
+Built an end-to-end 6-month retail banking customer churn prediction pipeline for the **ING Hubs Türkiye Datathon 2025** (`133,287` training customers), achieving **1.20706** on the final Public & Private Leaderboard (**Rank #160**) and **1.1613** 5-fold CV (+16.1% over the competition baseline). The solution enforces strict temporal leakage guards (`date < ref_date`), engineers multi-horizon EFT/credit-card momentum and recency features, ensembles 5-fold Optuna-tuned LightGBM, XGBoost, and CatBoost via weighted averaging and leakage-free out-of-fold stacking, explains key churn drivers with Gain Importance and SHAP, and ships as both a Kaggle *Internet-Off* notebook and a tested modular Python CLI (`src/train.py`, `src/predict.py`).
