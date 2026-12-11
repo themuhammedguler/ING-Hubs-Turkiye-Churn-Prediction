@@ -1,0 +1,89 @@
+# ING Hubs Türkiye Datathon 2025 — Base Configuration
+seed: 42
+n_splits: 5
+target_col: churn
+id_col: cust_id
+ref_date_col: ref_date
+
+paths:
+  kaggle_data_dir: /kaggle/input/ing-hubs-turkiye-datathon
+  local_data_dir: ing-hubs-turkiye-datathon
+  artifact_dir: artifacts
+  submission_path: submissions/submission.csv
+
+metric:
+  k: 0.1
+  weights:
+    gini: 0.40
+    recall_at_10: 0.30
+    lift_at_10: 0.30
+  baselines:
+    roc_auc: 0.6925726757936908
+    recall_at_10: 0.18469015795868773
+    lift_at_10: 1.847159286784029
+
+features:
+  time_windows_days: [30, 90, 180, 365, 730]
+  numerical_cols:
+    - mobile_eft_all_cnt
+    - active_product_category_nbr
+    - mobile_eft_all_amt
+    - cc_transaction_all_amt
+    - cc_transaction_all_cnt
+  categorical_cols:
+    - gender
+    - province
+    - religion
+    - work_type
+    - work_sector
+
+optuna:
+  enabled: false
+  n_trials: 100
+  n_estimators: 2000
+  early_stopping_rounds: 100
+
+models:
+  lightgbm:
+    objective: binary
+    metric: auc
+    n_estimators: 5000
+    early_stopping_rounds: 100
+    verbosity: -1
+    # Pre-tuned via 100-trial Optuna sweep (OOF composite 1.15509 standalone)
+    learning_rate: 0.026092922102543995
+    num_leaves: 32
+    max_depth: 12
+    subsample: 0.9051045641453334
+    colsample_bytree: 0.7536105970932749
+    reg_alpha: 3.179150547608709
+    reg_lambda: 1.2369297798854617
+  xgboost:
+    objective: binary:logistic
+    eval_metric: auc
+    n_estimators: 1000
+    early_stopping_rounds: 100
+    learning_rate: 0.05
+    max_depth: 7
+    subsample: 0.8
+    colsample_bytree: 0.8
+    tree_method: hist
+  catboost:
+    loss_function: Logloss
+    eval_metric: AUC
+    iterations: 1000
+    early_stopping_rounds: 100
+    learning_rate: 0.05
+    depth: 7
+    subsample: 0.8
+    rsm: 0.8
+    auto_class_weights: Balanced
+    allow_writing_files: false
+
+ensemble:
+  strategy: auto  # auto | weighted | stacking
+  stacking_c: 0.1
+
+explainability:
+  compute_shap: true
+  shap_sample_size: 2000

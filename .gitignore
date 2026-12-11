@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Kaggle competition data (must be downloaded directly from Kaggle)
+ing-hubs-turkiye-datathon/
+data/
+
+# Training logs, model artifacts & submission outputs
+catboost_info/
+model_outputs/
+artifacts/
+submissions/
+outputs/
+*.pkl
+*.parquet
+*.joblib
+*.cbm
+submission*.csv
+
+# Environment & credentials
+.env
+.env.*
+kaggle.json
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
