@@ -54,9 +54,21 @@ def resolve_data_dir(
         if candidate.exists() and (candidate / "customer_history.csv").exists():
             return candidate.resolve()
 
+    # Fallback: recursively scan /kaggle/input (handles /kaggle/input/competitions/... or custom slugs)
+    kaggle_root = Path("/kaggle/input")
+    if kaggle_root.exists():
+        matches = sorted(kaggle_root.rglob("customer_history.csv"))
+        if matches:
+            return matches[0].parent.resolve()
+
     searched = ", ".join(str(c) for c in candidates)
+    kaggle_contents = (
+        [p.name for p in kaggle_root.iterdir()] if kaggle_root.exists() else []
+    )
     raise FileNotFoundError(
-        "Competition dataset directory not found. Download it from Kaggle using:\n"
+        "Competition dataset directory not found. Attach 'ing-hubs-turkiye-datathon' via "
+        "Kaggle 'Add Input' or download locally via:\n"
         "  kaggle competitions download -c ing-hubs-turkiye-datathon\n"
-        f"Searched locations: {searched}"
+        f"Searched locations: {searched}\n"
+        f"Contents of /kaggle/input: {kaggle_contents}"
     )
