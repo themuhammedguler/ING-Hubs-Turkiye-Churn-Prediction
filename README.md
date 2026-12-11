@@ -184,7 +184,8 @@ python src/predict.py \
 python -m unittest discover -s tests -v
 ```
 
-> Tip: Add `--sample-size 2000 --folds 3` to `src/train.py` for a ~1-minute end-to-end smoke test, or `--run-optuna` to re-run the LightGBM Optuna sweep.
+> Tip: Add `--sample-size 2000 --folds 3` to `src/train.py` for a ~1-minute end-to-end smoke test,  
+> or `--run-optuna` to re-run the LightGBM Optuna sweep.
 
 ### 3. Kaggle Notebook
 View the executed public notebook with all plots directly on Kaggle:
