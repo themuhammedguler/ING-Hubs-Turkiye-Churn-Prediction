@@ -1,6 +1,6 @@
 # Project Communications Pack
 
-Synchronized public copy for **Kaggle**, **Hugging Face**, and portfolio summaries for the [ING Hubs Türkiye Datathon 2025 — Customer Churn Prediction](https://github.com/themuhammedguler/ING-Hubs-Turkiye-Churn-Prediction) repository.
+Synchronized public copy for **Kaggle**, **Hugging Face**, and portfolio summaries for the [ING Datathon 2025: Banking Churn Prediction](https://github.com/themuhammedguler/ING-Hubs-Turkiye-Churn-Prediction) repository.
 
 ---
 
@@ -11,6 +11,7 @@ Synchronized public copy for **Kaggle**, **Hugging Face**, and portfolio summari
 - **Approach:** Strictly leakage-safe (`date < ref_date`) multi-horizon behavioral feature engineering + 5-fold **LightGBM**, **XGBoost**, and **CatBoost**, combined via score-squared weighted averaging and leakage-free out-of-fold Logistic Regression stacking.
 - **Result:** **1.1613** 5-fold CV composite score vs **1.00** baseline; **1.20706** final Public & Private Leaderboard (**Rank #160**, winner: 1.26459).
 - **GitHub Repository:** https://github.com/themuhammedguler/ING-Hubs-Turkiye-Churn-Prediction
+- **Public Kaggle Notebook:** https://www.kaggle.com/code/themuhammedguler/ing-datathon-2025-banking-churn-prediction
 - **Competition Link:** https://www.kaggle.com/competitions/ing-hubs-turkiye-datathon
 
 ### Competition Snapshot
@@ -88,7 +89,7 @@ pd.DataFrame({"cust_id": features["cust_id"], "churn": probs}).to_csv(
 ### Citation
 ```bibtex
 @misc{guler2025ingchurn,
-  title        = {ING Hubs Türkiye Datathon 2025 — Customer Churn Prediction},
+  title        = {ING Datathon 2025: Banking Churn Prediction},
   author       = {Muhammed Güler},
   year         = {2025},
   howpublished = {\url{https://github.com/themuhammedguler/ING-Hubs-Turkiye-Churn-Prediction}}
